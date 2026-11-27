@@ -1,0 +1,10 @@
+# Dipendenze e build
+node_modules
+dist
+.sanity
+*.tsbuildinfo
+# Schema estratto per TypeGen (rigenerabile)
+schema.json
+# Variabili locali
+.env*.local
+.DS_Store
