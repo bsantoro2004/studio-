@@ -17,10 +17,12 @@ import { glossaryTerm } from "./documents/glossary-term";
 import { breed } from "./documents/breed";
 import { legalDocument } from "./documents/legal-document";
 import { emailTemplate } from "./documents/email-template";
+import { shelter } from "./documents/shelter";
+import { adoptableAnimal } from "./documents/adoptable-animal";
 
 export const schemaTypes = [
   // oggetti
   faqItem, keyFact, source, pageSection,
   // documenti
-  siteSettings, topicPage, post, category, author, review, award, plan, faq, structure, glossaryTerm, breed, legalDocument, emailTemplate,
+  siteSettings, topicPage, post, category, author, review, award, plan, faq, structure, glossaryTerm, breed, legalDocument, emailTemplate, shelter, adoptableAnimal,
 ];

@@ -1,5 +1,5 @@
 import { defineField, defineType } from "sanity";
-import { slug, draft } from "../shared/fields";
+import { slug, draft, ctaText } from "../shared/fields";
 
 export const BREED_SECTIONS = [
   ["carattere", "Carattere"],
@@ -21,6 +21,7 @@ export const breed = defineType({
     defineField({ name: "image", title: "Foto", type: "image", options: { hotspot: true }, fields: [{ name: "alt", title: "Testo alternativo", type: "string" }] }),
     ...BREED_SECTIONS.map(([name, title]) => defineField({ name, title, type: "text", rows: 5 })),
     defineField({ name: "reviewer", title: "Revisore veterinario", type: "reference", to: [{ type: "author" }] }),
+    ctaText,
     draft,
   ],
   preview: { select: { title: "name", subtitle: "species", draft: "draft" }, prepare: ({ title, subtitle, draft }) => ({ title, subtitle: `${draft ? "BOZZA · " : ""}${subtitle}` }) },

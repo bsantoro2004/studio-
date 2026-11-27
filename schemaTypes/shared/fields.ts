@@ -17,3 +17,10 @@ export const draft = defineField({
   description: "Finché è attivo la pagina è noindex ed esclusa da sitemap e llms.txt.",
 });
 
+
+/** Frase sopra le due CTA ("Scarica l'app", "Acquista polizza pet"), scelta in base al contenuto. */
+export const ctaText = defineField({
+  name: "ctaText", title: "Frase sopra i pulsanti", type: "string",
+  description: "Es. \"Le spese veterinarie impreviste? Proteggi il tuo pet\". Vuota = frase standard della sezione.",
+  validation: (r) => r.max(140),
+});

@@ -1,5 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { draft } from "../shared/fields";
+import { draft, ctaText } from "../shared/fields";
 
 export const topicPage = defineType({
   name: "topicPage", title: "Pagina di approfondimento", type: "document",
@@ -19,6 +19,7 @@ export const topicPage = defineType({
     defineField({ name: "author", title: "Autore", type: "reference", to: [{ type: "author" }], group: "stato" }),
     defineField({ name: "reviewer", title: "Revisore", type: "reference", to: [{ type: "author" }], group: "stato" }),
     defineField({ name: "updated", title: "Ultimo aggiornamento", type: "date", group: "stato" }),
+    defineField({ ...ctaText, group: "testo" }),
     defineField({ ...draft, group: "stato" }),
   ],
   preview: { select: { title: "h1", path: "path", draft: "draft" }, prepare: ({ title, path, draft }) => ({ title, subtitle: `${draft ? "BOZZA · " : ""}${path}` }) },

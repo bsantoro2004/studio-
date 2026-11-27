@@ -1,5 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
-import { slug, seo, draft } from "../shared/fields";
+import { slug, seo, draft, ctaText } from "../shared/fields";
 
 export const post = defineType({
   name: "post", title: "Articolo", type: "document",
@@ -19,6 +19,7 @@ export const post = defineType({
     defineField({ name: "updated", title: "Ultimo aggiornamento", type: "date" }),
     defineField({ name: "body", title: "Testo", type: "array", of: [defineArrayMember({ type: "block" }), defineArrayMember({ type: "image", options: { hotspot: true }, fields: [{ name: "alt", title: "Testo alternativo", type: "string" }] })] }),
     defineField({ name: "faqs", title: "FAQ", type: "array", of: [defineArrayMember({ type: "faqItem" })] }),
+    ctaText,
     draft, seo,
     defineField({ name: "legacyId", title: "ID WordPress", type: "string", readOnly: true, description: "Articolo importato dal vecchio blog. Non modificare." }),
   ],
