@@ -1,6 +1,7 @@
 # Studio Helpet (Sanity)
 
 Studio standalone per i contenuti del sito [helpetapp-site](https://github.com/bsantoro2004/helpetapp-site).
+Repository: [bsantoro2004/studio-](https://github.com/bsantoro2004/studio-) (clonarlo nella cartella `studio-helpet-website`, accanto a `helpetapp-site`).
 
 - Progetto Sanity `roznv9d2` · dataset `production` (pubblico) e `staging` (privato)
 - Online: **https://helpet.sanity.studio**
