@@ -20,6 +20,8 @@ export const siteSettings = defineType({
         imageField("logo", "Logo"),
         defineField({ name: "showTrustBar", title: "Mostra la barra premi e partner", type: "boolean", initialValue: true }),
         defineField({ name: "showCtas", title: "Mostra i pulsanti", type: "boolean", initialValue: true }),
+        defineField({ name: "stickyHeader", title: "Header fisso in alto durante lo scorrimento", type: "boolean", initialValue: true }),
+        defineField({ name: "mobileStickyCTA", title: "Pulsanti fissi in basso su telefono", type: "boolean", initialValue: true }),
         linkField("primary", "CTA principale"),
         linkField("secondary", "CTA secondaria"),
         defineField({
@@ -43,6 +45,7 @@ export const siteSettings = defineType({
             linksField("links", "Voci"),
           ] })],
         }),
+        linksField("legalLinks", "Link legali (Privacy, Cookie, Note legali…)"),
         linkField("brokerLink", "Link alle informazioni sul broker"),
       ],
     }),
