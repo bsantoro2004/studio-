@@ -18,7 +18,7 @@ export const siteSettings = defineType({
       name: "header", title: "Header", type: "object",
       fields: [
         imageField("logo", "Logo"),
-        defineField({ name: "showTrustBar", title: "Mostra la barra premi e partner", type: "boolean", initialValue: true }),
+        defineField({ name: "showTrustBar", title: "Mostra la barra premi e partner sopra la testata", type: "boolean", initialValue: false, description: "Nel layout clean è spenta: premi e partner sono già nella home." }),
         defineField({ name: "showCtas", title: "Mostra i pulsanti", type: "boolean", initialValue: true }),
         defineField({ name: "stickyHeader", title: "Header fisso in alto durante lo scorrimento", type: "boolean", initialValue: true }),
         defineField({ name: "mobileStickyCTA", title: "Pulsanti fissi in basso su telefono", type: "boolean", initialValue: true }),
