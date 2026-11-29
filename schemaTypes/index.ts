@@ -1,3 +1,5 @@
+import { homepage } from "./documents/homepage";
+import { partner } from "./documents/partner";
 // Tutti i tipi registrati nello Studio. Creare il file non basta: va aggiunto qui.
 import { faqItem } from "./objects/faq-item";
 import { keyFact } from "./objects/key-fact";
@@ -24,5 +26,5 @@ export const schemaTypes = [
   // oggetti
   faqItem, keyFact, source, pageSection,
   // documenti
-  siteSettings, topicPage, post, category, author, review, award, plan, faq, structure, glossaryTerm, breed, legalDocument, emailTemplate, shelter, adoptableAnimal,
+  homepage, partner, siteSettings, topicPage, post, category, author, review, award, plan, faq, structure, glossaryTerm, breed, legalDocument, emailTemplate, shelter, adoptableAnimal,
 ];

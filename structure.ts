@@ -21,6 +21,8 @@ export const structure: StructureResolver = (S) =>
       // ───────── helpetapp.com ─────────
       S.listItem().title("🌐 helpetapp.com").child(
         S.list().title("helpetapp.com").items([
+          S.listItem().title("Homepage").id("homepage")
+            .child(S.document().schemaType("homepage").documentId("homepage").title("Homepage")),
           pagesAt(S, "📱 App", "/app"),
           S.listItem().title("📍 Strutture").child(
             S.list().title("Strutture").items([
@@ -51,6 +53,7 @@ export const structure: StructureResolver = (S) =>
             S.list().title("Fiducia").items([
               S.documentTypeListItem("review").title("Recensioni"),
               S.documentTypeListItem("award").title("Premi"),
+              S.documentTypeListItem("partner").title("Partner"),
               S.documentTypeListItem("author").title("Autori e revisori"),
             ])),
         ])),
@@ -71,4 +74,4 @@ export const structure: StructureResolver = (S) =>
     ]);
 
 /** Tipi che non si creano dal pulsante "+" (singleton o legati al codice). */
-export const NO_CREATE = new Set(["siteSettings", "topicPage"]);
+export const NO_CREATE = new Set(["siteSettings", "homepage", "topicPage"]);

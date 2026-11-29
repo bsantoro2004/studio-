@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from "sanity";
+import { imageField, linkField, linkFields, linksField } from "../shared/presentation";
 
 export const siteSettings = defineType({
   name: "siteSettings", title: "Impostazioni del sito", type: "document",
@@ -12,6 +13,38 @@ export const siteSettings = defineType({
     defineField({
       name: "social", title: "Profili social (usati anche da Google e dalle AI per riconoscere Helpet)", type: "object",
       fields: ["instagram", "facebook", "tiktok", "linkedin", "youtube"].map((n) => defineField({ name: n, title: n[0].toUpperCase() + n.slice(1), type: "url" })),
+    }),
+    defineField({
+      name: "header", title: "Header", type: "object",
+      fields: [
+        imageField("logo", "Logo"),
+        defineField({ name: "showTrustBar", title: "Mostra la barra premi e partner", type: "boolean", initialValue: true }),
+        defineField({ name: "showCtas", title: "Mostra i pulsanti", type: "boolean", initialValue: true }),
+        linkField("primary", "CTA principale"),
+        linkField("secondary", "CTA secondaria"),
+        defineField({
+          name: "navigation", title: "Navigazione principale", type: "array",
+          of: [defineArrayMember({ type: "object", fields: [...linkFields, linksField("children", "Sottomenu")] })],
+        }),
+      ],
+    }),
+    defineField({
+      name: "footer", title: "Footer", type: "object",
+      fields: [
+        imageField("logo", "Logo"),
+        defineField({ name: "description", title: "Descrizione", type: "text", rows: 3 }),
+        defineField({ name: "showNewsletter", title: "Mostra la newsletter", type: "boolean", initialValue: true }),
+        defineField({ name: "showSocial", title: "Mostra i social", type: "boolean", initialValue: true }),
+        defineField({ name: "showStores", title: "Mostra i badge degli store", type: "boolean", initialValue: true }),
+        defineField({
+          name: "columns", title: "Colonne di navigazione", type: "array",
+          of: [defineArrayMember({ type: "object", fields: [
+            defineField({ name: "title", title: "Titolo", type: "string", validation: (r) => r.required() }),
+            linksField("links", "Voci"),
+          ] })],
+        }),
+        linkField("brokerLink", "Link alle informazioni sul broker"),
+      ],
     }),
     defineField({ name: "partners", title: "Partner (barra in alto)", type: "array", of: [defineArrayMember({ type: "string" })] }),
   ],
