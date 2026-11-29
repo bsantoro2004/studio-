@@ -111,9 +111,10 @@ export const homepage = defineType({
   fields: [
     defineField({
       name: "sections", title: "Sezioni", type: "array",
-      description: "Trascina le sezioni per riordinarle. Premi e Partner segue la posizione del Magazine e lo precede sempre. Usa Visibile per nascondere una sezione. Le sezioni assenti mantengono i contenuti predefiniti.",
+      description: "Trascina le sezioni per riordinarle; usa Visibile per nasconderle. Ordine originale: Hero, Come possiamo aiutarti?, Strutture e servizi (seguita da animali in adozione e recensioni), Premi e Partner (seguita dall'invito alle strutture), Magazine. L'app Helpet, Consapevolezza assicurativa e Download app sono facoltative e partono spente.",
       of: sections,
-      initialValue: sections.map(({ name }) => ({ _type: name, _key: name, visible: true })),
+      initialValue: ["hero", "help", "services", "recognition", "magazine", "app", "insurance", "download"]
+        .map((name) => ({ _type: name, _key: name, visible: !["app", "insurance", "download"].includes(name) })),
       validation: (r) => r.custom((value) => {
         const types = (value ?? []).flatMap((item) =>
           item && typeof item === "object" && "_type" in item ? [item._type] : [],
