@@ -21,9 +21,9 @@ const common = {
     templates: (prev: Template[]) => prev.filter((t) => !NO_CREATE.has(t.schemaType)),
   },
   document: {
-    // Le impostazioni del sito non si possono duplicare né eliminare.
+    // I singleton non si possono duplicare né eliminare.
     actions: (prev: DocumentActionComponent[], ctx: { schemaType: string }) =>
-      ctx.schemaType === "siteSettings" ? prev.filter((a) => !["duplicate", "delete", "unpublish"].includes(a.action ?? "")) : prev,
+      ["siteSettings", "homepage"].includes(ctx.schemaType) ? prev.filter((a) => !["duplicate", "delete", "unpublish"].includes(a.action ?? "")) : prev,
   },
   plugins: [structureTool({ structure }), visionTool({ defaultApiVersion: apiVersion })],
 };
