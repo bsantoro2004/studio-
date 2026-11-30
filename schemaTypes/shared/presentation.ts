@@ -12,6 +12,11 @@ export const linkFields = [
       !value || /^(?:\/(?![\/\\])|https?:\/\/[^\s/])/i.test(value) && !/[\s\\]/.test(value)
         ? true : "Usa un percorso interno o un URL HTTP(S) valido."),
   }),
+  defineField({
+    name: "trackingId", title: "Codice di tracciamento", type: "string",
+    description: "Identificativo stabile del pulsante per GA4 (es. hero_app), dalla matrice CTA. Solo lettere minuscole, numeri e _.",
+    validation: (r) => r.regex(/^[a-z0-9_]+$/, { name: "snake_case" }).max(40),
+  }),
 ];
 
 export const linkField = (name: string, title: string) =>
