@@ -22,12 +22,15 @@ const primary = linkField("primary", "CTA principale");
 const secondary = linkField("secondary", "CTA secondaria");
 const storeBadges = defineField({ name: "showStores", title: "Mostra i badge degli store", type: "boolean", initialValue: true });
 
+const note = defineField({ name: "note", title: "Microcopy / nota sotto i pulsanti", type: "text", rows: 2, description: "Testo breve di servizio o di trasparenza (es. \"Disponibile per iOS e Android\")." });
+
 const cards = (title: string) => defineField({
   name: "cards", title, type: "array",
   description: "Lascia vuoto per usare gli elementi già presenti sul sito.",
   of: [defineArrayMember({
     type: "object",
     fields: [
+      defineField({ name: "eyebrow", title: "Etichetta (es. Organizzare)", type: "string", validation: (r) => r.max(40) }),
       defineField({ ...sectionTitle, validation: (r) => r.required() }),
       sectionText, image, primary,
     ],
@@ -43,7 +46,7 @@ const cards = (title: string) => defineField({
 function section(name: string, title: string, layouts: { title: string; value: string }[], fields: ReturnType<typeof defineField>[]) {
   return defineArrayMember({
     name, title, type: "object",
-    fields: [visible, eyebrow, { ...sectionTitle, title: "Titolo della sezione" }, { ...sectionText, title: "Testo descrittivo" }, background, layout(layouts), ...fields],
+    fields: [visible, eyebrow, { ...sectionTitle, title: "Titolo della sezione" }, { ...sectionText, title: "Testo descrittivo" }, background, layout(layouts), ...fields, note],
     preview: {
       select: { subtitle: "title", visible: "visible", media: "image" },
       prepare: ({ subtitle, visible, media }) => ({ title, subtitle: visible === false ? "Nascosta" : subtitle, media }),
@@ -76,9 +79,9 @@ const sections = [
       fields: [visible, sectionTitle, sectionText, primary],
     }),
   ]),
-  section("insurance", "Consapevolezza assicurativa", [{ title: "Immagine a destra", value: "immagine-destra" }, { title: "Immagine a sinistra", value: "immagine-sinistra" }, { title: "Fascia senza immagine", value: "fascia" }], [image, primary, secondary]),
+  section("insurance", "Consapevolezza assicurativa", [{ title: "Immagine a destra", value: "immagine-destra" }, { title: "Immagine a sinistra", value: "immagine-sinistra" }, { title: "Fascia senza immagine", value: "fascia" }], [image, cards("Punti (es. Spese veterinarie, Responsabilità civile)"), primary, secondary]),
   section("recognition", "Premi e Partner", [{ title: "Premi e partner affiancati", value: "affiancati" }, { title: "Solo loghi", value: "loghi" }], [
-    image, cards("Loghi stampa"), primary,
+    image, cards("Loghi stampa"), primary, secondary,
     defineField({ name: "showAwards", title: "Mostra i premi", type: "boolean", initialValue: true }),
     defineField({
       name: "awards", title: "Premi in evidenza", type: "array",
@@ -88,7 +91,9 @@ const sections = [
     defineField({ name: "showPartners", title: "Mostra i partner", type: "boolean", initialValue: true }),
     defineField({ name: "showPress", title: "Mostra i loghi della stampa", type: "boolean", initialValue: true }),
     defineField({ name: "awardsTitle", title: "Titolo premi", type: "string" }),
+    defineField({ name: "awardsText", title: "Testo premi", type: "text", rows: 2 }),
     defineField({ name: "partnersTitle", title: "Titolo partner", type: "string" }),
+    defineField({ name: "partnersText", title: "Testo partner", type: "text", rows: 2 }),
     defineField({
       name: "partners", title: "Partner in evidenza", type: "array",
       description: "Seleziona e ordina i partner. A campo vuoto, il sito riutilizza l’elenco storico e gli eventuali dettagli dei documenti Partner.",
@@ -102,7 +107,9 @@ const sections = [
       of: [defineArrayMember({ type: "reference", to: [{ type: "post" }] })], validation: (r) => r.unique().max(6),
     }),
     defineField({ name: "count", title: "Quanti articoli mostrare", type: "number", initialValue: 3, validation: (r) => r.min(1).max(6).integer() }),
-    linkField("allPosts", "Link a tutti gli articoli"), primary, secondary, ctaText]),
+    linkField("allPosts", "Link a tutti gli articoli"),
+    defineField({ name: "cardCta", title: "Testo del link su ogni articolo", type: "string", initialValue: "Leggi la guida" }),
+    primary, secondary, ctaText]),
   section("download", "Download app", [{ title: "Fascia con i pulsanti", value: "fascia" }, { title: "Con immagine del telefono", value: "telefono" }], [image, images("Altre immagini", 3), primary, secondary, storeBadges]),
 ];
 
@@ -121,6 +128,11 @@ export const homepage = defineType({
         );
         return new Set(types).size === types.length || "Aggiungi ogni sezione una sola volta.";
       }),
+    }),
+    defineField({
+      name: "faqs", title: "Domande frequenti della homepage", type: "array",
+      description: "Pubblicale solo se le risposte descrivono funzioni disponibili. Compaiono in pagina e nei dati strutturati FAQPage.",
+      of: [defineArrayMember({ type: "faqItem" })],
     }),
     defineField({
       name: "seo", title: "Impostazioni SEO", type: "object", options: { collapsible: true, collapsed: false },

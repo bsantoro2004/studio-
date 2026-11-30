@@ -36,6 +36,10 @@ export const siteSettings = defineType({
         imageField("logo", "Logo"),
         defineField({ name: "description", title: "Descrizione", type: "text", rows: 3 }),
         defineField({ name: "showNewsletter", title: "Mostra la newsletter", type: "boolean", initialValue: true }),
+        defineField({ name: "newsletterTitle", title: "Newsletter: titolo", type: "string" }),
+        defineField({ name: "newsletterText", title: "Newsletter: testo", type: "text", rows: 2 }),
+        defineField({ name: "newsletterCta", title: "Newsletter: testo del pulsante", type: "string" }),
+        defineField({ name: "newsletterConsent", title: "Newsletter: testo del consenso", type: "text", rows: 2, description: "Il link all'informativa privacy viene aggiunto in automatico." }),
         defineField({ name: "showSocial", title: "Mostra i social", type: "boolean", initialValue: true }),
         defineField({ name: "showStores", title: "Mostra i badge degli store", type: "boolean", initialValue: true }),
         defineField({
